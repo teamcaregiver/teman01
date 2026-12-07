@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { Heart, Copy, LogIn } from "lucide-react";
+import { Heart, LogIn } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -8,12 +8,7 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { PasswordInput } from "@/components/ui/password-input";
 import { Label } from "@/components/ui/label";
-import {
-  DEMO_CREDENTIALS,
-  savePendingPenempah,
-  signInWithEmail,
-  useAuth,
-} from "@/lib/auth-store";
+import { savePendingPenempah, signInWithEmail, useAuth } from "@/lib/auth-store";
 import type { Role } from "@/lib/mock-data";
 
 export const Route = createFileRoute("/login")({
@@ -68,16 +63,6 @@ function LoginPage() {
     navigate({ to: routeFor(res.user.role) });
   };
 
-  const fill = (e: string, p: string) => {
-    setEmail(e);
-    setPassword(p);
-  };
-
-  const copy = (text: string) => {
-    navigator.clipboard.writeText(text);
-    toast.success("Disalin");
-  };
-
   return (
     <div className="min-h-screen bg-background">
       <div className="mx-auto grid min-h-screen max-w-6xl gap-10 px-6 py-10 lg:grid-cols-2 lg:items-center">
@@ -100,40 +85,6 @@ function LoginPage() {
           <p className="max-w-md text-muted-foreground">
             Urus penjagaan, pantau keperluan harian, dan kekal berhubung dengan orang tersayang — semuanya dalam satu platform yang mudah dan dipercayai.
           </p>
-
-          <Card className="border-border/60 bg-card/60 p-4">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-              Akaun Demo
-            </p>
-            <div className="space-y-2">
-              {DEMO_CREDENTIALS.map((c) => (
-                <div
-                  key={c.role}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-border bg-background/60 p-3 text-xs"
-                >
-                  <div className="min-w-0">
-                    <p className="font-display text-sm font-semibold">{c.label}</p>
-                    <p className="truncate text-muted-foreground">
-                      {c.email} · {c.password}
-                    </p>
-                  </div>
-                  <div className="flex shrink-0 gap-1">
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => copy(`${c.email} / ${c.password}`)}
-                    >
-                      <Copy className="h-3.5 w-3.5" />
-                    </Button>
-                    <Button type="button" variant="secondary" size="sm" onClick={() => fill(c.email, c.password)}>
-                      Guna
-                    </Button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </Card>
         </motion.div>
 
         <motion.div

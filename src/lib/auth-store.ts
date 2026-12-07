@@ -120,17 +120,6 @@ export async function savePendingPenempah(user: Pick<User, "id" | "email">): Pro
   if (!error) localStorage.removeItem(PENDING_PENEMPAH_KEY);
 }
 
-export const DEMO_CREDENTIALS: {
-  role: Role;
-  email: string;
-  password: string;
-  label: string;
-}[] = [
-  { role: "admin", email: "admin@care.my", password: "admin123", label: "Admin" },
-  { role: "staff", email: "nurul@care.my", password: "staff123", label: "Temanion / Penjaga" },
-  { role: "anak", email: "aisha@mail.my", password: "anak123", label: "Anak / Keluarga" },
-];
-
 export async function signInWithEmail(
   email: string,
   password: string,

@@ -175,15 +175,9 @@ function LoginPage() {
             </form>
             <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-4 text-xs text-muted-foreground">
               <span>Belum ada akaun?</span>
-              <div className="flex gap-2">
-                <Button variant="link" size="sm" className="h-auto p-0" onClick={() => navigate({ to: "/daftar-anak" })}>
-                  Daftar sebagai Anak
-                </Button>
-                <span>·</span>
-                <Button variant="link" size="sm" className="h-auto p-0" onClick={() => navigate({ to: "/daftar-staff" })}>
-                  Daftar sebagai Temanion
-                </Button>
-              </div>
+              <Button variant="link" size="sm" className="h-auto p-0" onClick={() => navigate({ to: "/daftar-anak" })}>
+                Daftar sebagai Anak
+              </Button>
             </div>
           </Card>
         </motion.div>

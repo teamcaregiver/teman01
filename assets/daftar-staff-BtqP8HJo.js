@@ -1,0 +1,1 @@
+import{h as e}from"./createLucideIcon-vdvGAqQn.js";import{i as t}from"./index-B3m9vU52.js";var n=e(),r=()=>(0,n.jsx)(t,{role:`staff`});export{r as component};
